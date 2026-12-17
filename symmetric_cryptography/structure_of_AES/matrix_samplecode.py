@@ -4,7 +4,22 @@ def bytes2matrix(text):
 
 def matrix2bytes(matrix):
     """ Converts a 4x4 matrix into a 16-byte array.  """
-    ????
+    output_list = []
+
+    # double for loop to iterate across the matrix
+    for sublist in matrix:
+        for b in sublist:
+            output_list.append(b)
+
+    res = ""
+    # using string to append casted bytes for storing flag
+    for num in output_list:
+        char = chr(num)
+
+        res += char
+
+    print(res)
+
 
 matrix = [
     [99, 114, 121, 112],
@@ -13,4 +28,4 @@ matrix = [
     [114, 105, 120, 125],
 ]
 
-print(matrix2bytes(matrix))
+matrix2bytes(matrix)
